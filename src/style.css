@@ -531,7 +531,12 @@ h1 {
   align-items: center;
   gap: .35rem .5rem;
   padding: .55rem .8rem calc(1.1rem + env(safe-area-inset-bottom));
-  max-height: 84vh;
+  /* The sheet is capped against the *small* viewport, not the layout one: `vh`
+     is the height the screen has only while the URL bar is hidden, so a sheet
+     capped with it can open taller than the screen the reader is looking at —
+     its Done button under the bar with no way to reach it but closing the sheet.
+     The `vh` here was the last bare viewport-height unit in the family. */
+  max-height: 84dvh;
   overflow-y: auto;
   background: var(--surface-2);
   border-top: 1px solid var(--line-strong);
