@@ -101,3 +101,14 @@ one family.
 ## Licence
 
 AGPL-3.0-only. See `LICENSE`.
+
+## Screens
+
+The caption is gone; the table takes the screen. In landscape the controls
+stand in a rail beside the board.
+
+<p align="center">
+  <img src="docs/screens-phone-before.png" width="200" alt="Portrait before: the name and variant spent a row above the table">
+  <img src="docs/screens-phone-after.png" width="200" alt="Portrait after: the board starts at the top">
+  <img src="docs/screens-landscape-after.png" width="420" alt="Landscape after: board full height, facts and tools in the side rail">
+</p>

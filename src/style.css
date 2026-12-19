@@ -100,12 +100,23 @@ header, .facts, .tools, #status, #error {
   max-width: var(--page);
 }
 
+/* The caption above the table is not worth its pixels: the game's name and
+   variant live in the menu's "Game details", the install names the app, and
+   the board is what the screen is for. The header stays in the markup —
+   the board's aria-labelledby points at the title, so a screen reader keeps
+   its label — but takes no visible room. The recipe is the .visually-hidden
+   one further down; stated here so the caption's retirement is one rule a
+   reader of the diff can see. */
 header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .6rem;
-  padding: 0 .25rem;
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 h1 {
@@ -741,9 +752,8 @@ h1 {
        filling its area, and a board with no height is a table with no cards. */
     align-items: stretch;
     grid-template-columns: minmax(0, 1fr) 7rem;
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: minmax(0, 1fr) auto auto;
     grid-template-areas:
-      "head  head"
       "board facts"
       "board tools"
       "status status";
@@ -753,7 +763,8 @@ h1 {
     row-gap: .3rem;
   }
 
-  header { grid-area: head; }
+  /* The header is visually hidden (absolute, one pixel) and takes no part in
+     the grid: no head row, no area — the board starts at the top. */
   .board-wrap { grid-area: board; }
   #status { grid-area: status; }
 
@@ -795,9 +806,8 @@ h1 {
    costs the board a line, and there is nothing else left to give. */
 @media (min-width: 30rem) and (max-height: 13rem) {
   body {
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "head  head"
       "facts facts"
       "board tools"
       "status status";
